@@ -1,4 +1,4 @@
-## Documentation Directory
+## Index
 
 [Cupsie Corp](https://chromewebstore.google.com/detail/cupsie-corp/blocbkaedafljnkkmhmlhnlpokoajdjg) is an enterprise version of the Chrome extension that lets you print directly to CUPS print servers and network printers right from Chrome's print menu.
 
