@@ -8,7 +8,7 @@ This guide details enterprise domain administration as well as manual user confi
 
 ## Quick Overview
 
-1. **Enterprise Deployment**: Domain administrators can force-install Cupsie silently and push pre-configured print servers across the organization. See **[enterprise.md](enterprise.md)**.
+1. **Enterprise Deployment**: Domain administrators can force-install Cupsie silently and push pre-configured print servers across the organization. See **[Enterprise Deployment Guide](Enterprise)**.
 2. **User Additions**: End users can manually add personal CUPS servers or local IPP printers on top of enterprise-managed settings.
 3. **Printing**: All managed and manually added printers appear directly in Chrome's native print dialog (`Ctrl + P` / `Cmd + P`).
 
@@ -36,7 +36,7 @@ Domain Administrators can centrally manage and push Cupsie across all Chrome dev
 * **Policy Protection**: Domain-pushed settings are marked **(Managed by Policy)** in the Options menu and cannot be modified or deleted by end users.
 
 > [!IMPORTANT]
-> For complete policy schemas, Google Admin Console instructions, and JSON configuration files for Linux/Windows, refer to the **[Enterprise Deployment & Policy Guide (enterprise.md)](enterprise.md)**.
+> For complete policy schemas, Google Admin Console instructions, and JSON configuration files for Linux/Windows, refer to the **[Enterprise Deployment Guide](Enterprise)**.
 
 ---
 
@@ -90,7 +90,7 @@ To connect directly to a network printer:
 
 ---
 
-## 4. Granting Chrome Permissions
+## 1. Granting Chrome Permissions
 
 For manually added printers, Chrome requires explicit permission to access devices on your network:
 
@@ -107,7 +107,7 @@ For manually added printers, Chrome requires explicit permission to access devic
 
 ---
 
-## 5. Printing with Cupsie
+## 1. Printing with Cupsie
 
 1. Open Chrome's print dialog using `Ctrl + P` (Windows/Linux) or `Cmd + P` (macOS).
 2. In the **Destination** dropdown, select your printer. Both Domain-Managed and manually added printers appear here.
@@ -116,7 +116,7 @@ For manually added printers, Chrome requires explicit permission to access devic
 
 ---
 
-## 6. Authentication & Saved Passwords
+## 1. Authentication & Saved Passwords
 
 If a domain printer or personal printer requires authentication, a **Printer Login Required** window will pop up automatically when printing.
 
@@ -133,7 +133,7 @@ If a domain printer or personal printer requires authentication, a **Printer Log
 
 ---
 
-## 7. Troubleshooting & IT Support
+## 1. Troubleshooting & IT Support
 
 | Issue | Cause | Action |
 | :--- | :--- | :--- |
