@@ -71,7 +71,7 @@ Administrators can push configurations using two primary methods depending on th
 2. Navigate to **Devices > Chrome > Apps & extensions > Users & browsers**.
 3. Select the target Organizational Unit (OU) on the left.
 4. Click the yellow **`+`** button and select **Add from Chrome Web Store** or **Add by extension ID**.
-5. Search for/add **Cupsie** (Extension ID: `blocbkaedafljnkkmhmlhnlpokoajdjg`).
+5. Search for/add **Cupsie Corp** (Extension ID: `blocbkaedafljnkkmhmlhnlpokoajdjg`).
 6. Set the **Installation policy** to **Force install**. This automatically installs the extension silently on user devices.
 7. Under the **Policy for extensions** text box, paste your JSON configuration. 
    > [!IMPORTANT]
