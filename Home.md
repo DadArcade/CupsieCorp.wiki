@@ -1,10 +1,8 @@
-# Cupsie Corp  Wiki
+## Documentation Directory
 
 Cupsie is a [Chrome extension](https://chromewebstore.google.com/detail/cupsie-corp/blocbkaedafljnkkmhmlhnlpokoajdjg) that lets you print directly to CUPS print servers and network printers right from Chrome's print menu (`Ctrl + P` / `Cmd + P`).
 
----
-
-## Documentation Directory
+--
 
 * **[User Guide](https://github.com/DadArcade/CupsieCorp/wiki/User-Guide)**: Step-by-step guide to installing the extension, setting up printers, managing logins, printing, and fixing common issues.
 * **[Enterprise Deployment Guide](https://github.com/DadArcade/CupsieCorp/wiki/Enterprise)**: Guide for IT administrators to deploy Cupsie automatically across an organization using enterprise policies.
