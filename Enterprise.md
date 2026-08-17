@@ -149,7 +149,70 @@ For Linux workstations managed via config management tools (e.g. Ansible, Puppet
 
 ---
 
-## 6. How the Policy Works
+## 6. Policy Configuration Examples
+
+Here are three examples of configurations formatted for deployment via the Google Admin Console (using the `"Value"` wrapper):
+
+### Example 1: Single CUPS Server
+Just one CUPS HTTP server, with no other options configured.
+
+```json
+{
+  "cupsServers": {
+    "Value": [
+      "http://cups.domain.local:631"
+    ]
+  }
+}
+```
+
+### Example 2: Multiple CUPS Servers & Identity
+Three HTTPS CUPS servers, with the dynamic identity placeholder and a 1400-minute sync interval.
+
+```json
+{
+  "cupsServers": {
+    "Value": [
+      "https://cups-emea.acme.com",
+      "https://cups-apac.acme.com",
+      "https://cups-americas.acme.com"
+    ]
+  },
+  "syncInterval": {
+    "Value": 1400
+  },
+  "defaultRequestingUser": {
+    "Value": "${user_name}"
+  }
+}
+```
+
+### Example 3: Standalone IPP Printers
+No CUPS servers configured, but two direct IPP printers and a 600-minute sync interval.
+
+```json
+{
+  "ippPrinters": {
+    "Value": [
+      {
+        "url": "http://10.0.5.10:631/ipp/print",
+        "name": "Library Printer"
+      },
+      {
+        "url": "http://10.0.5.11:631/ipp/print",
+        "name": "Staff Room Copier"
+      }
+    ]
+  },
+  "syncInterval": {
+    "Value": 600
+  }
+}
+```
+
+---
+
+## 7. How the Policy Works
 
 ### For the Administrator
 1. **Validation & Logging**: 
