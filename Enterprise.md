@@ -85,7 +85,9 @@ For Linux workstations managed via config management tools (e.g. Ansible, Puppet
   }
 }
 ```
+
 For other OSes see the official Google [documentation](https://support.google.com/chrome/a/topic/6242754).
+
 ---
 
 ## 3. Policy Configuration Examples
