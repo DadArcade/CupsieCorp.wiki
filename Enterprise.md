@@ -90,7 +90,7 @@ For other OSes see the official Google [documentation](https://support.google.co
 
 ---
 
-## 3. Policy Configuration Examples
+## 2. Policy Configuration Examples
 
 Here are three examples of configurations formatted for deployment via the Google Admin Console (using the `"Value"` wrapper):
 
@@ -152,7 +152,7 @@ No CUPS servers configured, but two direct IPP printers and a 600-minute sync in
 ```
 ---
 
-## 4. Policy Schema Reference
+## 3. Policy Schema Reference
 
 Administrators configure the extension behavior by defining values matching the schema (`schema.json`).
 
@@ -165,7 +165,7 @@ Administrators configure the extension behavior by defining values matching the 
 
 ---
 
-## 5. How the Policy Works
+## 4. How the Policy Works
 
 ### For the Administrator
 1. **Validation & Logging**: 
@@ -183,27 +183,15 @@ Administrators configure the extension behavior by defining values matching the 
 3. **Coexistence**:
    Users can still add their own personal CUPS servers or standalone printers. Personal settings are saved in `chrome.storage.sync` and merge/coexist alongside the enterprise-managed configuration.
 
-## 6. Overview of Enterprise Architecture
+## 5. Overview of Enterprise Architecture
 
-For enterprise environments, Cupsie is designed to be **zero-touch** for users and fully controlled by administrators.
-
-```mermaid
-graph TD
-    Admin[IT Administrator] -->|Deploys Policy| AdminConsole[Google Admin Console / Local Registry]
-    AdminConsole -->|Pushes Ext & Settings| Chrome[User Chrome Browser]
-    Chrome -->|Auto-grants Host Permissions| Extension[Cupsie Extension]
-    Extension -->|Queries identity| ChromeSync[Chrome Profile Identity]
-    Extension -->|Local Network Queries| Printers[CUPS Servers & IPP Printers]
-```
-
-### Key Enterprise Design Patterns:
-* **Default Host Permissions**: Cupsie declares default host permissions for `*://*/*`. Users never receive permissions prompts upon installation or server configuration.
+* **Default Host Permissions**: Cupsie declares default host permissions for `*://*`. Users never receive permissions prompts upon installation or server configuration.
 * **Auto-Identity Resolution**: If not overridden by policy, the extension queries the user's active Chrome Profile using the `identity` API, extracts their username from the profile email (e.g., `bob` from `bob@company.com`), and uses it to negotiate printing authorization on CUPS servers. Administrators can explicitly embed this resolved username in the `defaultRequestingUser` field using the `"${user_name}"` placeholder (e.g. `"prefix_${user_name}"`).
 * **Managed Precedence**: Enterprise configuration settings loaded from Chrome Managed Storage override or take precedence over the user's manual settings.
 
 ---
 
-## 7. Dynamic Identity Resolution (`${user_name}`)
+## 6. Username Detection (`${user_name}`)
 
 The `defaultRequestingUser` policy setting supports the dynamic placeholder `${user_name}` to automatically resolve and inject each logged-in user's identity into print job metadata.
 
