@@ -1,4 +1,4 @@
-# Cupsie Enterprise Deployment & Policy Guide
+# Cupsie Enterprise Deployment Guide
 
 ## 1. Administrator Setup: Pushing Configuration
 
