@@ -162,7 +162,7 @@ Administrators configure the extension behavior by defining values matching the 
 | :--- | :--- | :--- |
 | `cupsServers` | Array of Strings | A list of network CUPS server URLs/IPs (e.g., `["http://cups.domain.local:631"]`). |
 | `ippPrinters` | Array of Objects | Standalone IPP network printer endpoints. Each item must have a `url` (string) and an optional friendly `name` (string). |
-| `syncInterval` | Integer | Background printer discovery poll interval in minutes (min: `1`, max: `1440`). |
+| `syncInterval` | Integer | Background printer discovery poll interval in minutes (min: `1`, max: `7200`). |
 | `defaultRequestingUser` | String | Overrides the username sent with IPP/CUPS request metadata. Supports `${user_name}` placeholder. |
 
 ---
