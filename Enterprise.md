@@ -4,64 +4,7 @@ This guide describes how system administrators can centrally deploy, configure, 
 
 ---
 
-## 1. Overview of Enterprise Architecture
-
-For enterprise environments, Cupsie is designed to be **zero-touch** for users and fully controlled by administrators.
-
-```mermaid
-graph TD
-    Admin[IT Administrator] -->|Deploys Policy| AdminConsole[Google Admin Console / Local Registry]
-    AdminConsole -->|Pushes Ext & Settings| Chrome[User Chrome Browser]
-    Chrome -->|Auto-grants Host Permissions| Extension[Cupsie Extension]
-    Extension -->|Queries identity| ChromeSync[Chrome Profile Identity]
-    Extension -->|Local Network Queries| Printers[CUPS Servers & IPP Printers]
-```
-
-### Key Enterprise Design Patterns:
-* **Default Host Permissions**: Cupsie declares default host permissions for `*://*/*`. Users never receive permissions prompts upon installation or server configuration.
-* **Auto-Identity Resolution**: If not overridden by policy, the extension queries the user's active Chrome Profile using the `identity` API, extracts their username from the profile email (e.g., `bob` from `bob@company.com`), and uses it to negotiate printing authorization on CUPS servers. Administrators can explicitly embed this resolved username in the `defaultRequestingUser` field using the `"${user_name}"` placeholder (e.g. `"prefix_${user_name}"`).
-* **Managed Precedence**: Enterprise configuration settings loaded from Chrome Managed Storage override or take precedence over the user's manual settings.
-
----
-
-## 2. Policy Schema Reference
-
-Administrators configure the extension behavior by defining values matching the schema (`schema.json`).
-
-| Policy Key | Type | Description |
-| :--- | :--- | :--- |
-| `cupsServers` | Array of Strings | A list of network CUPS server URLs/IPs (e.g., `["http://cups.domain.local:631"]`). |
-| `ippPrinters` | Array of Objects | Standalone IPP network printer endpoints. Each item must have a `url` (string) and an optional friendly `name` (string). |
-| `syncInterval` | Integer | Background printer discovery poll interval in minutes (min: `1`, max: `1440`). |
-| `defaultRequestingUser` | String | Overrides the username sent with IPP/CUPS request metadata. Supports `${user_name}` placeholder. |
-
----
-
-## 3. Dynamic Identity Resolution (`${user_name}`)
-
-The `defaultRequestingUser` policy setting supports the dynamic placeholder `${user_name}` to automatically resolve and inject each logged-in user's identity into print job metadata.
-
-### How Resolution Works
-
-1. **Profile Identity Lookup**:
-   The extension queries the active Chrome user profile via Chrome's `chrome.identity` API (`getProfileUserInfo`).
-2. **Email Prefix Extraction**:
-   It extracts the prefix from the signed-in profile email address before the `@` symbol:
-   * `jane.doe@company.com` $\rightarrow$ `jane.doe`
-   * `alex_smith@org.net` $\rightarrow$ `alex_smith`
-3. **Template Substitution**:
-   All instances of `${user_name}` are dynamically replaced with the extracted username. Custom prefixes or suffixes can also be included in policy:
-   * `"${user_name}"` $\rightarrow$ `"jane.doe"`
-   * `"corp_${user_name}"` $\rightarrow$ `"corp_jane.doe"`
-   * `"${user_name}_print"` $\rightarrow$ `"jane.doe_print"`
-4. **Fallback Mechanism**:
-   If the user is not signed into a Chrome profile, or if profile information is unavailable, the extension safely falls back to `"Chrome User"`.
-5. **IPP Header Injection**:
-   The resolved username is automatically set as the `requesting-user-name` attribute in IPP binary protocol payloads sent to CUPS print servers and network printers, enabling accurate user-level logging and quota enforcement.
-
----
-
-## 4. Administrator Setup: Pushing Configuration
+## 1. Administrator Setup: Pushing Configuration
 
 Administrators can push configurations using two primary methods depending on their device management infrastructure.
 
@@ -108,7 +51,7 @@ Administrators can push configurations using two primary methods depending on th
 
 ---
 
-## 5. Deploying via Local Managed Policy (Linux Workstations)
+## 2. Deploying via Local Managed Policy (Linux Workstations)
 
 For Linux workstations managed via config management tools (e.g. Ansible, Puppet), save a JSON policy file to `/etc/opt/chrome/policies/managed/cupsie_policy.json`.
 
@@ -149,7 +92,7 @@ For Linux workstations managed via config management tools (e.g. Ansible, Puppet
 
 ---
 
-## 6. Policy Configuration Examples
+## 3. Policy Configuration Examples
 
 Here are three examples of configurations formatted for deployment via the Google Admin Console (using the `"Value"` wrapper):
 
@@ -209,10 +152,22 @@ No CUPS servers configured, but two direct IPP printers and a 600-minute sync in
   }
 }
 ```
+---
+
+## 4. Policy Schema Reference
+
+Administrators configure the extension behavior by defining values matching the schema (`schema.json`).
+
+| Policy Key | Type | Description |
+| :--- | :--- | :--- |
+| `cupsServers` | Array of Strings | A list of network CUPS server URLs/IPs (e.g., `["http://cups.domain.local:631"]`). |
+| `ippPrinters` | Array of Objects | Standalone IPP network printer endpoints. Each item must have a `url` (string) and an optional friendly `name` (string). |
+| `syncInterval` | Integer | Background printer discovery poll interval in minutes (min: `1`, max: `1440`). |
+| `defaultRequestingUser` | String | Overrides the username sent with IPP/CUPS request metadata. Supports `${user_name}` placeholder. |
 
 ---
 
-## 7. How the Policy Works
+## 5. How the Policy Works
 
 ### For the Administrator
 1. **Validation & Logging**: 
@@ -229,3 +184,45 @@ No CUPS servers configured, but two direct IPP printers and a 600-minute sync in
    On the extension **Options** page, managed configurations are displayed in read-only input blocks marked with a **(Managed by Policy)** badge. Users cannot delete or edit these settings.
 3. **Coexistence**:
    Users can still add their own personal CUPS servers or standalone printers. Personal settings are saved in `chrome.storage.sync` and merge/coexist alongside the enterprise-managed configuration.
+
+## 6. Overview of Enterprise Architecture
+
+For enterprise environments, Cupsie is designed to be **zero-touch** for users and fully controlled by administrators.
+
+```mermaid
+graph TD
+    Admin[IT Administrator] -->|Deploys Policy| AdminConsole[Google Admin Console / Local Registry]
+    AdminConsole -->|Pushes Ext & Settings| Chrome[User Chrome Browser]
+    Chrome -->|Auto-grants Host Permissions| Extension[Cupsie Extension]
+    Extension -->|Queries identity| ChromeSync[Chrome Profile Identity]
+    Extension -->|Local Network Queries| Printers[CUPS Servers & IPP Printers]
+```
+
+### Key Enterprise Design Patterns:
+* **Default Host Permissions**: Cupsie declares default host permissions for `*://*/*`. Users never receive permissions prompts upon installation or server configuration.
+* **Auto-Identity Resolution**: If not overridden by policy, the extension queries the user's active Chrome Profile using the `identity` API, extracts their username from the profile email (e.g., `bob` from `bob@company.com`), and uses it to negotiate printing authorization on CUPS servers. Administrators can explicitly embed this resolved username in the `defaultRequestingUser` field using the `"${user_name}"` placeholder (e.g. `"prefix_${user_name}"`).
+* **Managed Precedence**: Enterprise configuration settings loaded from Chrome Managed Storage override or take precedence over the user's manual settings.
+
+---
+
+## 7. Dynamic Identity Resolution (`${user_name}`)
+
+The `defaultRequestingUser` policy setting supports the dynamic placeholder `${user_name}` to automatically resolve and inject each logged-in user's identity into print job metadata.
+
+### How Resolution Works
+
+1. **Profile Identity Lookup**:
+   The extension queries the active Chrome user profile via Chrome's `chrome.identity` API (`getProfileUserInfo`).
+2. **Email Prefix Extraction**:
+   It extracts the prefix from the signed-in profile email address before the `@` symbol:
+   * `jane.doe@company.com` $\rightarrow$ `jane.doe`
+   * `alex_smith@org.net` $\rightarrow$ `alex_smith`
+3. **Template Substitution**:
+   All instances of `${user_name}` are dynamically replaced with the extracted username. Custom prefixes or suffixes can also be included in policy:
+   * `"${user_name}"` $\rightarrow$ `"jane.doe"`
+   * `"corp_${user_name}"` $\rightarrow$ `"corp_jane.doe"`
+   * `"${user_name}_print"` $\rightarrow$ `"jane.doe_print"`
+4. **Fallback Mechanism**:
+   If the user is not signed into a Chrome profile, or if profile information is unavailable, the extension safely falls back to `"Chrome User"`.
+5. **IPP Header Injection**:
+   The resolved username is automatically set as the `requesting-user-name` attribute in IPP binary protocol payloads sent to CUPS print servers and network printers, enabling accurate user-level logging and quota enforcement.
