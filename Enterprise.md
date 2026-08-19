@@ -1,6 +1,6 @@
 # Cupsie Enterprise Deployment Guide
 
-## 1. Administrator Setup: Pushing Configuration
+## 1. Pushing Configuration
 
 Administrators can push configurations using two primary methods depending on their device management infrastructure.
 
