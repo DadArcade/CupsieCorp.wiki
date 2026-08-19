@@ -1,9 +1,5 @@
 # Cupsie Enterprise Deployment & Policy Guide
 
-This guide describes how system administrators can centrally deploy, configure, and manage the **Cupsie Printer Provider** extension across an organization.
-
----
-
 ## 1. Administrator Setup: Pushing Configuration
 
 Administrators can push configurations using two primary methods depending on their device management infrastructure.
