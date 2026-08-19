@@ -47,7 +47,7 @@ Administrators can push configurations using two primary methods depending on th
 
 ---
 
-## Method B: Deploying via Local Managed Policy (Linux Workstations as an example)
+### Method B: Deploying via Local Managed Policy (Linux Workstations as an example)
 
 For Linux workstations managed via config management tools (e.g. Ansible, Puppet), save a JSON policy file to `/etc/opt/chrome/policies/managed/cupsie_policy.json`.
 
